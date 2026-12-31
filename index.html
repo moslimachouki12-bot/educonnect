@@ -1,6 +1,6 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>EduConnect</title>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#0b2a55;--gold:#c9a45c;--g2:#e8c27a;--bg:#f6f7f9;--card:#fffdf8;--ink:#0b2a55;--mute:#68778f}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#08101f;--card:#111d33;--ink:#f3ead6;--mute:#a7b4ca}}
@@ -33,7 +33,7 @@ nav{background:#0b4fb3;border-top:3px solid #fff}nav button{background:none;bord
 .step{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;border:1.5px solid #fff;border-radius:14px;background:#0004;color:#fff}.step.ok{background:#0f8a4b}
 .row{display:flex;gap:6px}
 
-body{font-family:"Alexandria",sans-serif;font-size:19px;line-height:1.7}
+body{font-family:"Readex Pro",sans-serif;font-size:19px;line-height:1.7}
 header h1{font-size:36px;line-height:1.4}header p{font-size:18px}
 main{gap:16px}.c{padding:18px;gap:12px}.c>b{font-size:22px}small{font-size:15px}
 input,select,textarea,button{font-family:inherit;font-size:19px}input,select,textarea{padding:13px}label{display:grid;gap:6px}
@@ -59,6 +59,38 @@ nav .ind{position:absolute;top:0;height:5px;background:#ffd23f;border-radius:0 0
 #intro b{font-size:34px;color:#fff;opacity:0;animation:name .6s 1.25s forwards}
 @keyframes name{from{transform:translateY(14px)}to{opacity:1}}@keyframes out{to{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){#intro,.rp,.star,.grow{display:none}}
+
+html:root{--p:#1fae91;--p2:#0f5a4d;--a:#d9f2c4;--bg:#e9f0ee;--card:#fff;--ink:#14302b;--soft:#f1f7f5;--mute:#6b807b;color-scheme:light}
+html:root[data-theme=purple]{--p:#7466c0;--p2:#4f4394;--a:#f67aa3;--bg:#eceef7;--ink:#25204a;--soft:#f4f3fb;--mute:#77739a}
+html:root[data-dark]{--bg:#0f1716;--card:#182321;--ink:#eaf4f1;--soft:#212f2c;--mute:#93aaa4;color-scheme:dark}
+html:root[data-dark][data-theme=purple]{--bg:#12111f;--card:#1c1a30;--ink:#efedfb;--soft:#262340;--mute:#a19dc4}
+body{background:var(--bg);color:var(--ink);transition:background .35s,color .35s}
+header{background:none;border:0;color:var(--ink);padding-bottom:14px}header h1{color:var(--p);font-size:30px}header p{color:var(--mute);font-size:15px}
+main{margin-top:0;zoom:var(--z,1)}
+main>.c:nth-child(n){background:var(--card);color:var(--ink);border:0;box-shadow:0 10px 28px #1a3a3414}
+main>.c:nth-child(n):first-child{background:linear-gradient(145deg,var(--p),var(--p2));color:#fff}
+.c>p:not(.pre){background:#80808018}small{color:inherit;opacity:.7}
+input,select,textarea{background:var(--soft);color:var(--ink);border:1.5px solid transparent;transition:border .2s,box-shadow .2s}input:focus,select:focus,textarea:focus{outline:0;border-color:var(--p);box-shadow:0 0 0 4px #7777}
+.c:first-child input,.c:first-child select,.c:first-child textarea{background:#fff;color:#14302b}
+button,main>.c:nth-child(n) button{background:var(--p);color:#fff;border:0}
+main>.c:nth-child(n):first-child button{background:#fff;color:var(--p2)}
+button.l,main>.c:nth-child(n) button.l{background:var(--soft);color:var(--ink);border:0}
+main>.c:nth-child(n):first-child button.l{background:#ffffff2e;color:#fff}
+button:not(.l):not(nav button){box-shadow:0 6px 14px #0002}
+main>button.school:nth-child(n){border:0;color:#fff;background:linear-gradient(135deg,var(--p),var(--p2))}
+main>button.school:nth-child(3n+2){background:linear-gradient(135deg,#8c7fd6,#54479b)}main>button.school:nth-child(3n){background:linear-gradient(135deg,#f88bb0,#d94f7e)}
+nav{background:var(--card);border:0;border-radius:24px 24px 0 0;box-shadow:0 -8px 26px #0000001a}
+nav button{background:none!important;color:var(--mute)!important}nav button.on{color:var(--p)!important}nav .ind{background:var(--p)}
+#lang{background:var(--card);border:0;box-shadow:0 6px 18px #0000001a}#lang button{color:var(--mute)!important;background:none}#lang button.on{background:var(--p);color:#fff!important}
+.wa{background:var(--soft);color:var(--ink);border:0}.m{background:var(--card);color:var(--ink);border:0;box-shadow:0 2px 8px #0001}.m.me{background:var(--p);color:#fff}.m b{color:var(--p)}
+.step{background:var(--soft);color:var(--ink);border:0}.step.ok{background:var(--p);color:#fff}.sk{border:0;background:linear-gradient(100deg,var(--card) 30%,var(--soft) 50%,var(--card) 70%);background-size:200% 100%}
+.cert{border:6px double var(--p)!important}#intro{background:linear-gradient(160deg,var(--p),var(--p2))}
+header button.av{position:absolute;top:calc(env(safe-area-inset-top,0px) + 66px);inset-inline-end:14px;width:48px;height:48px;padding:0;border-radius:50%;background:var(--p);color:#fff;font-weight:800}
+.pic{width:100%;height:100%;border-radius:50%;object-fit:cover}.big{width:112px;height:112px;margin:auto;border-radius:50%;background:#fff3;display:grid;place-items:center;font-size:48px;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{from{transform:scale(.3);opacity:0}}
+.opt{display:flex;gap:8px;align-items:center}.opt>span{flex:1}.opt button{width:auto;padding:8px 14px;font-size:15px}
+.bdg{display:flex;flex-wrap:wrap;gap:8px}.bdg span{background:var(--soft);border-radius:30px;padding:6px 14px;animation:pop .5s backwards}
+main>*{animation:rise .55s cubic-bezier(.2,1.25,.35,1) backwards}@keyframes rise{from{opacity:0;transform:translateY(34px) scale(.95)}}
+html[data-still] *{animation:none!important;transition:none!important}html[data-still] #intro,html[data-still] .star,html[data-still] .grow{display:none}
 </style></head><body><div id="lang" dir="ltr"><button data-l="0" class="on">عربي</button><button data-l="1">FR</button><button data-l="2">EN</button></div><div id="intro" aria-hidden="true"><svg viewBox="0 0 100 100"><polygon points="50,50 37.1,18.9 50.0,4.0 62.9,18.9" fill="#ffd23f" style="--x:0px;--y:-80px;animation-delay:0.00s"/><polygon points="50,50 62.9,18.9 82.5,17.5 81.1,37.1" fill="#f5b800" style="--x:57px;--y:-57px;animation-delay:0.08s"/><polygon points="50,50 81.1,37.1 96.0,50.0 81.1,62.9" fill="#ffd23f" style="--x:80px;--y:0px;animation-delay:0.16s"/><polygon points="50,50 81.1,62.9 82.5,82.5 62.9,81.1" fill="#f5b800" style="--x:57px;--y:57px;animation-delay:0.24s"/><polygon points="50,50 62.9,81.1 50.0,96.0 37.1,81.1" fill="#ffd23f" style="--x:0px;--y:80px;animation-delay:0.32s"/><polygon points="50,50 37.1,81.1 17.5,82.5 18.9,62.9" fill="#f5b800" style="--x:-57px;--y:57px;animation-delay:0.40s"/><polygon points="50,50 18.9,62.9 4.0,50.0 18.9,37.1" fill="#ffd23f" style="--x:-80px;--y:0px;animation-delay:0.48s"/><polygon points="50,50 18.9,37.1 17.5,17.5 37.1,18.9" fill="#f5b800" style="--x:-57px;--y:-57px;animation-delay:0.56s"/></svg><b>EduConnect</b></div><div id="app"><main style="margin-top:120px"><div class="sk"></div><div class="sk"></div></main></div><div id="msg" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
@@ -70,7 +102,7 @@ const box=h=>`<div class="c">${h}</div>`,inp=(i,p,t='text')=>`<input id="${i}" t
 const sel=(i,o)=>`<select id="${i}" aria-label="${i}">${o.map(x=>`<option value="${x[0]}">${esc(x[1])}</option>`).join('')}</select>`;
 const btn=(a,t,c='')=>`<button class="${c}" data-a="${a}">${t}</button>`;
 let signup=false,me=null,tab='home',peer=null,sch=1,picked=null;
-const page=(sub,h)=>$('app').innerHTML=`<header><h1>EduConnect</h1><p>${esc(sub)}</p></header><main>${h}</main>`;
+const page=(sub,h)=>$('app').innerHTML=`<header>${me?btn('tab:account',face(),'av'):''}<h1>EduConnect</h1><p>${esc(sub)}</p></header><main>${h}</main>`;
 const ok=r=>{if(r.error)throw r.error;return r.data};
 async function load(){
  const {data:{session}}=await db.auth.getSession();
@@ -123,6 +155,7 @@ async function load(){
 const when=d=>new Date(d).toLocaleString(document.documentElement.lang||'ar',{dateStyle:'short',timeStyle:'short'});
 const area=(i,p)=>`<textarea id="${i}" rows="3" placeholder="${p}" aria-label="${p}"></textarea>`;
 async function screen(t,sid,opts){
+ if(t==='account')return account();
  const mine=me.role==='teacher'?ok(await db.from('teacher_assignments').select('class_id,subject').eq('teacher_id',me.id)):[];
  const cname=id=>(opts.find(o=>o[0]===id)||[0,''])[1];
  if(t==='file'||t==='chat'){
@@ -175,14 +208,31 @@ const I={home:'M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6',news:'M4 9v6h4l9 5V4L8 
 room:'M9 11a3 3 0 100-6 3 3 0 000 6zM3 20c0-4 3-6 6-6s6 2 6 6M16 5a3 3 0 010 6M18 14c2 1 3 3 3 6',file:'M5 4h14v16H5zM9 9h6M9 13h6M9 17h3',chat:'M4 5h16v11H9l-5 4z',mine:'M8 4h8v5a4 4 0 01-8 0zM8 6H5c0 3 1 4 3 4M16 6h3c0 3-1 4-3 4M12 13v4M8 20h8',reports:'M6 21V4h11l-2 4 2 4H6'};
 I.book=I.lessons;I.compass='M12 21a9 9 0 100-18 9 9 0 000 18zM15.5 8.5l-2 5-5 2 2-5z';I.cap='M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v6';
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${I[n]}"/></svg>`;
-function stars(){for(let i=0;i<16;i++){const e=document.createElement('span');e.className='star';e.textContent=i%3?'⭐':'✨';e.style.cssText=`left:${50}%;top:55%`;document.body.append(e);
+function stars(){if(get('still','0')==='1')return;for(let i=0;i<16;i++){const e=document.createElement('span');e.className='star';e.textContent=i%3?'⭐':'✨';e.style.cssText=`left:${50}%;top:55%`;document.body.append(e);
  e.animate([{transform:'scale(.3)',opacity:1},{transform:`translate(${(Math.random()-.5)*360}px,${(Math.random()-.7)*480}px) rotate(220deg)`,opacity:0}],{duration:900+Math.random()*500,easing:'ease-out'}).onfinish=()=>e.remove()}}
-document.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(navigator.vibrate)navigator.vibrate(12);
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(navigator.vibrate&&get('vib','1')==='1')navigator.vibrate(12);
  const r=b.getBoundingClientRect(),d=document.createElement('span');d.className='rp';d.style.left=e.clientX-r.left+'px';d.style.top=e.clientY-r.top+'px';b.append(d);setTimeout(()=>d.remove(),600)});
 document.addEventListener('click',e=>{const c=e.target.closest('.school');if(!c)return;const r=c.getBoundingClientRect(),d=document.createElement('div');d.className='grow';d.style.background=getComputedStyle(c).backgroundColor;document.body.append(d);
  d.animate([{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:'28px',opacity:1},{left:0,top:0,width:'100vw',height:'100vh',borderRadius:0,opacity:1,offset:.6},{left:0,top:0,width:'100vw',height:'100vh',opacity:0}],{duration:750,easing:'ease-in-out'}).onfinish=()=>d.remove()});
 document.addEventListener('click',()=>{const i=$('intro');if(i)i.remove()},{once:true});setTimeout(()=>{const i=$('intro');if(i)i.remove()},2900);
+const get=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}},put_=(k,x)=>{try{localStorage.setItem(k,x)}catch(e){}};
+function prefs(){const h=document.documentElement;h.toggleAttribute('data-dark',get('dark','0')==='1');h.toggleAttribute('data-still',get('still','0')==='1');h.dataset.theme=get('theme','green');h.style.setProperty('--z',get('size','1'))}
+prefs();
+const face=()=>me.avatar?`<img class="pic" src="${esc(me.avatar)}" alt="">`:esc(me.full_name.trim().charAt(0));
+async function account(){
+ const badges=['👤 '+R[me.role]];
+ if(me.role==='student'){const p=ok(await db.from('points').select('amount').eq('student_id',me.id)).reduce((a,x)=>a+x.amount,0);const c=ok(await db.from('certificates').select('kind').eq('student_id',me.id));
+  [[10,'🌱 المستكشف'],[30,'📘 المجتهد'],[60,'⭐ المتميز'],[100,'🏅 البطل'],[150,'👑 الأسطورة']].forEach(x=>{if(p>=x[0])badges.push(x[1])});c.forEach(x=>badges.push('🎓 '+x.kind))}
+ const row=(t,k,list)=>`<div class="opt"><span>${t}</span>${list.map(o=>btn('set:'+k+':'+o[0],o[1],get(k,list[0][0])===o[0]?'':'l')).join('')}</div>`;
+ return box(`<div class="big">${face()}</div><b translate="no">${esc(me.full_name)}</b><div class="bdg">${badges.map(x=>`<span style="color:#14302b">${x}</span>`).join('')}</div>`)+
+  box('<b>تعديل الحساب</b>'+inp('myname','الاسم الكامل')+'<label>صورة الحساب<input type="file" id="photo" accept="image/*"></label>'+btn('saveprof','حفظ التغييرات'))+
+  box('<b>المظهر</b>'+row('الوضع','dark',[['0','☀️ فاتح'],['1','🌙 مظلم']])+row('اللون','theme',[['green','أخضر'],['purple','بنفسجي']])+row('حجم الخط','size',[['1','عادي'],['1.12','كبير']])+row('الحركات','still',[['0','تشغيل'],['1','إيقاف']])+row('الاهتزاز','vib',[['1','تشغيل'],['0','إيقاف']]))+
+  box('<b>الأمان</b>'+inp('newpass','كلمة مرور جديدة','password')+btn('savepass','تغيير كلمة المرور')+btn('out','إنهاء الجلسة على هذا الهاتف','l'));}
+async function shrink(f){const im=await createImageBitmap(f),c=document.createElement('canvas'),m=Math.min(im.width,im.height);c.width=c.height=160;c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,160,160);return c.toDataURL('image/jpeg',.8)}
 const A={
+ set:async k=>{},
+ saveprof:async()=>{const f=$('photo').files[0];ok(await db.rpc('set_profile',{p_name:v('myname')||me.full_name,p_avatar:f?await shrink(f):null}));say('تم الحفظ')},
+ savepass:async()=>{const p=$('newpass').value;if(p.length<8)throw{message:'8 أحرف على الأقل'};ok(await db.auth.updateUser({password:p}));say('تم تغيير كلمة المرور')},
  del:async i=>{if(!confirm('حذف هذه الرسالة؟'))return;const r=ok(await db.from('staff_messages').delete().eq('id',+i).select());
   if(!r.length)return say('لا يمكنك حذف هذه الرسالة');if(r[0].file&&r[0].file.startsWith(me.id+'/'))await db.storage.from('files').remove([r[0].file]);say('حُذفت الرسالة')},
  pet:async k=>localStorage.setItem('pet',k),
@@ -209,7 +259,7 @@ const A={
   if(!v('name')||password.length<8)throw{message:'اكتب اسمك وكلمة مرور من 8 أحرف على الأقل'};
   const d=ok(await db.auth.signUp({email,password,options:{data:{full_name:v('name'),school_id:v('school'),role:v('role')},emailRedirectTo:location.origin}}));
   if(!d.session){signup=false;say('افتح بريدك وأكد الحساب ثم ادخل')}},
- out:async()=>{ok(await db.auth.signOut());tab='home';picked=null;peer=null},refresh:async()=>{},
+ out:async()=>{ok(await db.auth.signOut());me=null;tab='home';picked=null;peer=null},refresh:async()=>{},
  mkp:async()=>say('تم تعيين '+ok(await db.rpc('make_principal',{p_code:v('code')}))),
  off:async id=>ok(await db.rpc('set_suspended',{p_user:id,p_off:true})),
  on:async id=>ok(await db.rpc('set_suspended',{p_user:id,p_off:false})),
@@ -219,7 +269,7 @@ const A={
  assign:async()=>{ok(await db.from('teacher_assignments').insert({teacher_id:v('teacher'),class_id:+v('class'),subject:v('subject')}));say('تم التعيين')}
 };
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;b.disabled=true;
- try{const [k,id]=b.dataset.a.split(':');await A[k](id);await load()}catch(x){say('تعذر التنفيذ: '+x.message);b.disabled=false}});
+ try{const [k,id,val]=b.dataset.a.split(':');if(k==='set'){put_(id,val);prefs();}await A[k](id);await load()}catch(x){say('تعذر التنفيذ: '+x.message);b.disabled=false}});
 const D=`الرئيسية|Accueil|Home
 الأخبار|Actualités|News
 الدروس|Cours|Lessons
@@ -340,15 +390,36 @@ const D=`الرئيسية|Accueil|Home
 مدرسة طارق بن زياد|École Tariq Ibn Ziyad|Tariq Ibn Ziyad School
 متوسطة ابن عداد|Collège Ibn Addad|Ibn Addad Middle School
 ثانوية ابن سينا|Lycée Ibn Sina|Ibn Sina High School
-حذف|Supprimer|Delete`.split('\n').map(l=>l.split('|'));
+حذف|Supprimer|Delete
+تعديل الحساب|Modifier le compte|Edit account
+صورة الحساب|Photo du compte|Profile photo
+حفظ التغييرات|Enregistrer|Save changes
+المظهر|Apparence|Appearance
+الوضع|Mode|Mode
+فاتح|Clair|Light
+مظلم|Sombre|Dark
+اللون|Couleur|Colour
+أخضر|Vert|Green
+بنفسجي|Violet|Purple
+حجم الخط|Taille du texte|Text size
+عادي|Normal|Normal
+كبير|Grand|Large
+الحركات|Animations|Animations
+الاهتزاز|Vibration|Vibration
+تشغيل|Activé|On
+إيقاف|Désactivé|Off
+الأمان|Sécurité|Security
+كلمة مرور جديدة|Nouveau mot de passe|New password
+تغيير كلمة المرور|Changer le mot de passe|Change password`.split('\n').map(l=>l.split('|'));
 const T=new Map(D.map(x=>[x[0],x.slice(1)]));
 const rx=new RegExp('(^|[^\\u0621-\\u064A])('+D.map(x=>x[0]).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.()]/g,'\\$&')).join('|')+')(?![\\u0621-\\u064A])','g');
-let lang=0;
+let lang=+get('lang','0');
 const one=t=>t.replace(rx,(m,p,k)=>p+T.get(k)[lang-1]);
 function tr(){if(!lang)return;for(const root of [$('app'),$('msg')]){const w=document.createTreeWalker(root,4);let n;while(n=w.nextNode()){if(!n.parentElement.closest('button')&&n.parentElement.closest('.pre,.m,[translate=no]'))continue;const x=one(n.nodeValue);if(x!==n.nodeValue)n.nodeValue=x}}
  $('app').querySelectorAll('[placeholder]').forEach(e=>{const x=one(e.placeholder);if(x!==e.placeholder)e.placeholder=x})}
 for(const id of ['app','msg'])new MutationObserver(tr).observe($(id),{childList:true,subtree:true});
-$('lang').onclick=async e=>{const x=e.target.closest('[data-l]');if(!x)return;lang=+x.dataset.l;[...$('lang').children].forEach((c,i)=>c.classList.toggle('on',i===lang));document.documentElement.dir=lang?'ltr':'rtl';document.documentElement.lang=['ar','fr','en'][lang];await load()};
+$('lang').onclick=async e=>{const x=e.target.closest('[data-l]');if(!x)return;lang=+x.dataset.l;put_('lang',lang);[...$('lang').children].forEach((c,i)=>c.classList.toggle('on',i===lang));document.documentElement.dir=lang?'ltr':'rtl';document.documentElement.lang=['ar','fr','en'][lang];await load()};
 for(const k of ['point','cert','approve','enroll','mkp','lesson','post']){const f=A[k];A[k]=async x=>{await f(x);stars()}}
+if(lang){[...$('lang').children].forEach((c,i)=>c.classList.toggle('on',i===lang));document.documentElement.dir='ltr';document.documentElement.lang=['ar','fr','en'][lang]}
 load().catch(x=>say('تعذر الاتصال: '+x.message));
 </script></body></html>
