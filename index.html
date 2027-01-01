@@ -91,8 +91,12 @@ header button.av{position:absolute;top:calc(env(safe-area-inset-top,0px) + 66px)
 .bdg{display:flex;flex-wrap:wrap;gap:8px}.bdg span{background:var(--soft);border-radius:30px;padding:6px 14px;animation:pop .5s backwards}
 main>*{animation:rise .55s cubic-bezier(.2,1.25,.35,1) backwards}@keyframes rise{from{opacity:0;transform:translateY(34px) scale(.95)}}
 html[data-still] *{animation:none!important;transition:none!important}html[data-still] #intro,html[data-still] .star,html[data-still] .grow{display:none}
+.grid{display:grid;gap:3px;direction:ltr}.grid button{aspect-ratio:1;padding:0;border-radius:8px;box-shadow:none!important;font-size:22px;background:var(--soft)!important;color:var(--ink)!important}
+.grid button.fx{font-weight:800;color:var(--p)!important}.grid button.sel,.grid button.open{background:var(--p)!important;color:#fff!important}
+.ch{gap:0}.ch button{border-radius:0;font-size:30px;background:#eeeed2!important;color:#000!important}.ch button.d{background:#769656!important}.ch button.w{color:#fff!important;text-shadow:0 0 3px #000,0 0 2px #000}.ch button.sel{background:#f6f669!important}.ch button.to{box-shadow:inset 0 0 0 4px #f59e0b!important}
 </style></head><body><div id="lang" dir="ltr"><button data-l="0" class="on">عربي</button><button data-l="1">FR</button><button data-l="2">EN</button></div><div id="intro" aria-hidden="true"><svg viewBox="0 0 100 100"><polygon points="50,50 37.1,18.9 50.0,4.0 62.9,18.9" fill="#ffd23f" style="--x:0px;--y:-80px;animation-delay:0.00s"/><polygon points="50,50 62.9,18.9 82.5,17.5 81.1,37.1" fill="#f5b800" style="--x:57px;--y:-57px;animation-delay:0.08s"/><polygon points="50,50 81.1,37.1 96.0,50.0 81.1,62.9" fill="#ffd23f" style="--x:80px;--y:0px;animation-delay:0.16s"/><polygon points="50,50 81.1,62.9 82.5,82.5 62.9,81.1" fill="#f5b800" style="--x:57px;--y:57px;animation-delay:0.24s"/><polygon points="50,50 62.9,81.1 50.0,96.0 37.1,81.1" fill="#ffd23f" style="--x:0px;--y:80px;animation-delay:0.32s"/><polygon points="50,50 37.1,81.1 17.5,82.5 18.9,62.9" fill="#f5b800" style="--x:-57px;--y:57px;animation-delay:0.40s"/><polygon points="50,50 18.9,62.9 4.0,50.0 18.9,37.1" fill="#ffd23f" style="--x:-80px;--y:0px;animation-delay:0.48s"/><polygon points="50,50 18.9,37.1 17.5,17.5 37.1,18.9" fill="#f5b800" style="--x:-57px;--y:-57px;animation-delay:0.56s"/></svg><b>EduConnect</b></div><div id="app"><main style="margin-top:120px"><div class="sk"></div><div class="sk"></div></main></div><div id="msg" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
 <script>
 const db=supabase.createClient('https://yzkxhwemmavghidxxswh.supabase.co','sb_publishable_z9IXSA6RL-bMNviQ7RnzNw_9lmeiBwf');
 const S={1:'مدرسة طارق بن زياد',2:'متوسطة ابن عداد',3:'ثانوية ابن سينا'},R={student:'تلميذ',teacher:'أستاذ',supervisor:'حارس عام',principal:'مدير',super:'مشرف عام'};
@@ -139,7 +143,7 @@ async function load(){
   h=box('<b>تعيين مدير</b><p>يسجل كأستاذ في مؤسسته ثم يعطيك كوده.</p>'+inp('code','كود المدير')+btn('mkp','تعيين مديراً'))+
    box('<b>كل الحسابات</b>'+people.filter(p=>p.id!==me.id).map(p=>`<p>${esc(p.full_name)} • ${R[p.role]}</p>`+(p.status==='pending'?'<small>في انتظار الاعتماد</small>':btn((p.status==='active'?'off':'on')+':'+p.id,p.status==='active'?'إيقاف الحساب':'إعادة التفعيل'))).join(''));
  }else h=list('الأعضاء',people.filter(p=>p.id!==me.id));
- if(tab!=='home')h=await screen(tab,sid,opts);
+ if(tab!=='home')h=await screen(tab,sid,opts);else h=box(btn('tab:plan','📅 الجدول والواجبات')+btn('tab:games','🎮 ألعاب الذكاء'))+h;
  const tabs=[['home','الرئيسية'],['news','الأخبار']];
  if(['teacher','student','principal'].includes(me.role))tabs.push(['lessons','الدروس']);
  if(me.role!=='student')tabs.push(['room','الطاقم']);
@@ -149,12 +153,21 @@ async function load(){
  const pick=me.role==='super'&&tab!=='home'?box(Object.entries(S).map(([i,n])=>btn('school:'+i,(+i===sid?'✓ ':'')+n,+i===sid?'':'l')).join('')):'';
  page(sub,pick+h+(tab==='home'?btn('refresh','تحديث','l')+out:''));
  const at=tabs.findIndex(t=>t[0]===tab),w=100/tabs.length;
- $('app').insertAdjacentHTML('beforeend','<nav>'+tabs.map(t=>btn('tab:'+t[0],ic(t[0])+'<span>'+t[1]+'</span>',t[0]===tab?'on':'')).join('')+`<i class="ind" style="width:${w}%;inset-inline-start:${prevAt*w}%"></i></nav>`);
+ $('app').insertAdjacentHTML('beforeend','<nav>'+tabs.map(t=>btn('tab:'+t[0],ic(t[0])+'<span>'+t[1]+'</span>',t[0]===tab?'on':'')).join('')+`<i class="ind" style="width:${at<0?0:w}%;inset-inline-start:${prevAt*w}%"></i></nav>`);
  prevAt=at;const ind=$('app').querySelector('.ind');ind.offsetWidth;ind.style.insetInlineStart=at*w+'%';
 }
 const when=d=>new Date(d).toLocaleString(document.documentElement.lang||'ar',{dateStyle:'short',timeStyle:'short'});
 const area=(i,p)=>`<textarea id="${i}" rows="3" placeholder="${p}" aria-label="${p}"></textarea>`;
 async function screen(t,sid,opts){
+ if(t==='games'){G=null;setTimeout(menu);return '<div class="c" id="gm"></div>'}
+ if(t==='plan'){
+  const rows=ok(await db.from('tasks').select('*').order('created_at',{ascending:false}).limit(60));
+  const mine=me.role==='teacher'?ok(await db.from('teacher_assignments').select('class_id').eq('teacher_id',me.id)):[];
+  const my=me.role==='principal'?opts:opts.filter(o=>mine.some(m=>m.class_id===o[0]));
+  const kinds=me.role==='principal'?['حصة','غياب']:['واجب','تحدي'];
+  const name=id=>(opts.find(o=>o[0]===id)||[0,''])[1];
+  return (my.length?box('<b>إضافة للجدول</b>'+sel('tclass',my)+sel('tkind',kinds.map(k=>[k,k]))+inp('tbody','مثال: الاثنين 8:00 رياضيات')+btn('task','نشر')):'')+
+   (rows.map(r=>box(`<b>${r.kind}</b><p class="pre">${esc(r.body)}</p><small>${esc(name(r.class_id))} • ${when(r.created_at)}</small>`+(r.author_id===me.id?btn('untask:'+r.id,'حذف','l'):''))).join('')||box('لا يوجد شيء بعد.'));}
  if(t==='account')return account();
  const mine=me.role==='teacher'?ok(await db.from('teacher_assignments').select('class_id,subject').eq('teacher_id',me.id)):[];
  const cname=id=>(opts.find(o=>o[0]===id)||[0,''])[1];
@@ -229,7 +242,57 @@ async function account(){
   box('<b>المظهر</b>'+row('الوضع','dark',[['0','☀️ فاتح'],['1','🌙 مظلم']])+row('اللون','theme',[['green','أخضر'],['purple','بنفسجي']])+row('حجم الخط','size',[['1','عادي'],['1.12','كبير']])+row('الحركات','still',[['0','تشغيل'],['1','إيقاف']])+row('الاهتزاز','vib',[['1','تشغيل'],['0','إيقاف']]))+
   box('<b>الأمان</b>'+inp('newpass','كلمة مرور جديدة','password')+btn('savepass','تغيير كلمة المرور')+btn('out','إنهاء الجلسة على هذا الهاتف','l'));}
 async function shrink(f){const im=await createImageBitmap(f),c=document.createElement('canvas'),m=Math.min(im.width,im.height);c.width=c.height=160;c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,160,160);return c.toDataURL('image/jpeg',.8)}
+let G=null,timer=null;
+const out_=h=>{const e=$('gm');if(e)e.innerHTML=h};
+const gb=(a,t,c='')=>`<button class="${c}" data-g="${a}">${t}</button>`;
+const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const grid=(n,h,c='')=>`<div class="grid ${c}" style="grid-template-columns:repeat(${n},1fr)">${h}</div>`;
+function menu(){G=null;clearInterval(timer);out_('<b>ألعاب الذكاء</b>'+[['sudoku','🔢 سودوكو'],['memory','🧠 الذاكرة'],['math','➗ سباق الحساب'],['digits','👀 تذكر الأرقام'],['lobby:chess','♟️ شطرنج أونلاين'],['lobby:xo','❌ إكس أو أونلاين']].map(x=>gb(x[0],x[1])).join(''))}
+const back=()=>gb('menu','رجوع للألعاب','l');
+const Games={
+ sudoku(){const b=+me.school_id===1?2:3,n=b*b,ids=()=>mix([...Array(b).keys()]).flatMap(g=>mix([...Array(b).keys()]).map(x=>g*b+x)),R_=ids(),C=ids(),N=mix([...Array(n).keys()].map(x=>x+1));
+  const sol=R_.flatMap(r=>C.map(c=>N[(b*(r%b)+(r/b|0)+c)%n]));G={k:'s',n,sol,v:sol.map(x=>Math.random()<.5?0:x)};G.fix=G.v.map(x=>!!x);Games.draws()},
+ draws(msg=''){out_(`<b>سودوكو ${G.n}×${G.n}</b><small>اضغط الخانة لتغيير الرقم</small>`+grid(G.n,G.v.map((x,i)=>gb('s:'+i,x||'',G.fix[i]?'fx':'')).join(''))+`<b>${msg}</b>`+gb('check','تحقق')+back())},
+ memory(){G={k:'m',c:mix([...'🍎🚀⚽🎵🌙🐝🔑🌵'].flatMap(x=>[x,x])),open:[],done:[],t:0};Games.drawm()},
+ drawm(){out_(`<b>الذاكرة • المحاولات: ${G.t}</b>`+grid(4,G.c.map((x,i)=>{const s=G.open.includes(i)||G.done.includes(i);return gb('m:'+i,s?x:'❔',s?'open':'')}).join(''))+(G.done.length===16?'<b>أحسنت 🎉</b>':'')+back())},
+ math(){G={k:'q',i:0,score:0,t:Date.now()};Games.ask()},
+ ask(){if(G.i===10)return out_(`<b>نتيجتك: ${G.score}/10</b><p>${Math.round((Date.now()-G.t)/1000)} ثانية</p>`+gb('math','مرة أخرى')+back());
+  const m=[10,20,60][(+me.school_id||2)-1],a=1+Math.random()*m|0,c=1+Math.random()*m|0,mul=+me.school_id===3&&Math.random()<.5;G.ans=mul?a*c:a+c;
+  out_(`<b>السؤال ${G.i+1} من 10</b><div class="code">${a} ${mul?'×':'+'} ${c}</div>`+mix([G.ans,G.ans+1,G.ans-2,G.ans+10]).map(x=>gb('q:'+x,x)).join('')+back())},
+ digits(){G={k:'d',len:3};Games.show()},
+ show(){const g=G;g.num=Array.from({length:g.len},()=>Math.random()*10|0).join('');out_(`<b>احفظ الرقم</b><div class="code">${g.num}</div>`);
+  setTimeout(()=>{if(G===g)out_(`<b>اكتب الرقم</b><input id="dg" inputmode="numeric">`+gb('dg','تأكيد')+back())},1000+g.len*450)},
+ async lobby(kind){clearInterval(timer);const r=ok(await db.from('matches').select('*').eq('school_id',me.school_id||sch).order('created_at',{ascending:false}).limit(20)).filter(m=>m.kind===kind&&(m.p1===me.id||m.p2===me.id||(!m.p2&&m.role===me.role)));
+  out_(`<b>${kind==='xo'?'إكس أو':'شطرنج'} أونلاين</b>`+gb('new:'+kind,'لعبة جديدة')+r.map(m=>gb((m.p1===me.id||m.p2===me.id?'open:':'join:')+m.id,esc(m.p1_name)+' • '+(m.p2?esc(m.p2_name):'ينتظر خصماً'),'l')).join('')+gb('lobby:'+kind,'تحديث','l')+back())},
+ async open(id){clearInterval(timer);const pull=async()=>{const r=await db.from('matches').select('*').eq('id',+id).single();if(!$('gm')||!G||G.id!==+id)return clearInterval(timer);if(!r.error&&(r.data.state!==G.m?.state||r.data.p2!==G.m?.p2)){G.m=r.data;G.sel=null;Games.board()}};
+  G={k:'on',id:+id};await pull();timer=setInterval(pull,2500)},
+ board(){const m=G.m,first=m.p1===me.id,head=`<b>${esc(m.p1_name)} ⚔️ ${esc(m.p2_name||'...')}</b>`;
+  if(m.kind==='xo'){const v_=(m.state||'.........').split(''),turn=v_.filter(x=>x!=='.').length%2?'O':'X',win=['012','345','678','036','147','258','048','246'].map(l=>[...l].map(i=>v_[i]).join('')).find(l=>l==='XXX'||l==='OOO');
+   G.my=!win&&m.p2&&turn===(first?'X':'O');G.v=v_;G.turn=turn;
+   return out_(head+`<p>${win?'الفائز: '+win[0]:!v_.includes('.')?'تعادل':G.my?'دورك':'انتظر خصمك'} • أنت ${first?'X':'O'}</p>`+grid(3,v_.map((x,i)=>gb('x:'+i,x==='.'?'':x)).join(''))+gb('lobby:xo','رجوع','l'))}
+  if(!window.Chess)return out_('تعذر تحميل الشطرنج، تحقق من الإنترنت'+back());
+  const c=m.state?new Chess(m.state):new Chess(),mine=first?'w':'b';G.c=c;G.my=m.p2&&c.turn()===mine&&!c.game_over();
+  const to=G.sel?c.moves({square:G.sel,verbose:true}).map(x=>x.to):[],P={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
+  let cells=c.board().flatMap((row,r)=>row.map((p,f)=>{const q='abcdefgh'[f]+(8-r);return gb('c:'+q,p?P[p.type]+'\uFE0E':'',[(r+f)%2?'d':'',p&&p.color==='w'?'w':'',q===G.sel?'sel':'',to.includes(q)?'to':''].join(' '))}));
+  if(mine==='b')cells.reverse();
+  out_(head+`<p>${c.in_checkmate()?'كش مات ♚':c.in_draw()?'تعادل':G.my?'دورك':'انتظر خصمك'} • أنت ${first?'الأبيض':'الأسود'}</p>`+grid(8,cells.join(''),'ch')+gb('lobby:chess','رجوع','l'))}
+};
+const push=async state=>{G.m.state=state;G.sel=null;Games.board();ok(await db.from('matches').update({state}).eq('id',G.id))};
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-g]');if(!b)return;const [a,x]=b.dataset.g.split(':');try{
+ if(a==='menu')menu();else if(['sudoku','memory','math','digits'].includes(a))Games[a]();else if(a==='lobby'||a==='open')await Games[a](x);
+ else if(a==='new'){const r=ok(await db.from('matches').insert({school_id:me.school_id||sch,kind:x}).select().single());await Games.open(r.id)}
+ else if(a==='join'){ok(await db.rpc('join_match',{p_id:+x}));await Games.open(x)}
+ else if(a==='s'){if(!G.fix[x]){G.v[x]=(G.v[x]+1)%(G.n+1);Games.draws()}}
+ else if(a==='check'){const win=G.v.every((v_,i)=>v_===G.sol[i]);Games.draws(win?'أحسنت 🎉':'فيه خانات غير صحيحة');if(win)stars()}
+ else if(a==='m'){const i=+x;if(G.open.length<2&&!G.open.includes(i)&&!G.done.includes(i)){G.open.push(i);Games.drawm();if(G.open.length===2){const g=G;setTimeout(()=>{if(G!==g)return;g.t++;const [p,q]=g.open;if(g.c[p]===g.c[q])g.done.push(p,q);g.open=[];Games.drawm();if(g.done.length===16)stars()},700)}}}
+ else if(a==='q'){if(+x===G.ans)G.score++;G.i++;Games.ask()}
+ else if(a==='dg'){if($('dg').value===G.num){G.len++;stars();Games.show()}else out_(`<b>الرقم كان ${G.num}</b><p>وصلت إلى ${G.len-1} أرقام</p>`+gb('digits','مرة أخرى')+back())}
+ else if(a==='x'){if(G.my&&G.v[x]==='.'){const n=G.v.slice();n[x]=G.turn;await push(n.join(''))}}
+ else if(a==='c'&&G.my){if(G.sel&&G.c.move({from:G.sel,to:x,promotion:'q'}))await push(G.c.fen());else{G.sel=x;Games.board()}}
+}catch(err){say('تعذر التنفيذ: '+err.message)}});
 const A={
+ task:async()=>ok(await db.from('tasks').insert({class_id:+v('tclass'),kind:v('tkind'),body:v('tbody')})),
+ untask:async i=>ok(await db.from('tasks').delete().eq('id',+i)),
  set:async k=>{},
  saveprof:async()=>{const f=$('photo').files[0];ok(await db.rpc('set_profile',{p_name:v('myname')||me.full_name,p_avatar:f?await shrink(f):null}));say('تم الحفظ')},
  savepass:async()=>{const p=$('newpass').value;if(p.length<8)throw{message:'8 أحرف على الأقل'};ok(await db.auth.updateUser({password:p}));say('تم تغيير كلمة المرور')},
@@ -410,7 +473,25 @@ const D=`الرئيسية|Accueil|Home
 إيقاف|Désactivé|Off
 الأمان|Sécurité|Security
 كلمة مرور جديدة|Nouveau mot de passe|New password
-تغيير كلمة المرور|Changer le mot de passe|Change password`.split('\n').map(l=>l.split('|'));
+تغيير كلمة المرور|Changer le mot de passe|Change password
+الجدول والواجبات|Emploi du temps et devoirs|Timetable and homework
+ألعاب الذكاء|Jeux de réflexion|Brain games
+إضافة للجدول|Ajouter|Add entry
+حصة|Cours|Class
+غياب|Absence|Absence
+واجب|Devoir|Homework
+تحدي|Défi|Challenge
+سودوكو|Sudoku|Sudoku
+الذاكرة|Mémoire|Memory
+سباق الحساب|Calcul rapide|Math sprint
+تذكر الأرقام|Mémoire des chiffres|Digit memory
+شطرنج أونلاين|Échecs en ligne|Online chess
+إكس أو أونلاين|Morpion en ligne|Online tic-tac-toe
+رجوع للألعاب|Retour aux jeux|Back to games
+لعبة جديدة|Nouvelle partie|New game
+دورك|À vous|Your turn
+انتظر خصمك|Attendez|Wait
+رجوع|Retour|Back`.split('\n').map(l=>l.split('|'));
 const T=new Map(D.map(x=>[x[0],x.slice(1)]));
 const rx=new RegExp('(^|[^\\u0621-\\u064A])('+D.map(x=>x[0]).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.()]/g,'\\$&')).join('|')+')(?![\\u0621-\\u064A])','g');
 let lang=+get('lang','0');
